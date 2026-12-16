@@ -1,7 +1,7 @@
 # Laravel Request Logger
 
-[![2.x tags](https://img.shields.io/github/v/tag/nathan-james-usa-inc/laravel-request-logger?filter=v2.*)](https://github.com/nathan-james-usa-inc/laravel-request-logger/tags)
-[![Build Status](https://github.com/nathan-james-usa-inc/laravel-request-logger/actions/workflows/run-tests.yml/badge.svg?branch=2.x)](https://github.com/nathan-james-usa-inc/laravel-request-logger/actions/workflows/run-tests.yml)
+[![4.x tags](https://img.shields.io/github/v/tag/nathan-james-usa-inc/laravel-request-logger?filter=v4.*)](https://github.com/nathan-james-usa-inc/laravel-request-logger/tags)
+[![Build Status](https://github.com/nathan-james-usa-inc/laravel-request-logger/actions/workflows/run-tests.yml/badge.svg?branch=4.x)](https://github.com/nathan-james-usa-inc/laravel-request-logger/actions/workflows/run-tests.yml)
 
 When making HTTP requests to external APIs it is valuable to track each request and its response. This insight can help 
 you find issues, track usage, and reuse responses for testing/development.
@@ -14,10 +14,10 @@ Add this fork as a Composer VCS repository in your application to install its re
 composer config repositories.laravel-request-logger vcs https://github.com/nathan-james-usa-inc/laravel-request-logger.git
 ```
 
-Install the package with Composer.
+The Laravel 9–13 compatibility release starts at `4.0.1`.
 
 ```bash
-composer require always-open/laravel-request-logger
+composer require "always-open/laravel-request-logger:^4.0.1"
 ```
 
 ## Configuration
