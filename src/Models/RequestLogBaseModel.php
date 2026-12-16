@@ -5,6 +5,7 @@ namespace AlwaysOpen\RequestLogger\Models;
 use AlwaysOpen\RequestLogger\Observers\RequestLogObserver;
 use GuzzleHttp\Psr7\Request;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Application;
 
 /**
  * AlwaysOpen\RequestLogger\Models\RequestLogBaseModel
@@ -38,7 +39,16 @@ class RequestLogBaseModel extends Model
     protected static function boot()
     {
         parent::boot();
-        parent::observe(RequestLogObserver::class);
+
+        // Laravel 13 disallows the nested model instantiation performed by observe() during boot.
+        // @phpstan-ignore if.alwaysTrue (CI analyses the code with Laravel 13 installed.)
+        if (version_compare(Application::VERSION, '13.0.0', '>=')) {
+            parent::whenBooted(static fn () => parent::observe(RequestLogObserver::class));
+
+            return;
+        }
+
+        parent::observe(RequestLogObserver::class); // @phpstan-ignore deadCode.unreachable (Laravel 9–12 use this path.)
     }
 
     public static function make(array $props) : static

@@ -2,35 +2,46 @@ name: run-tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, 2.x]
   pull_request:
-    branches: [main]
+    branches: [main, 2.x]
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        php: [8.0, 8.1]
-        laravel: [8.*, 9.*]
-        stability: [prefer-stable]
         include:
-          - laravel: 8.*
-          - laravel: 9.*
+          - {php: '8.1', laravel: '9', testbench: '7.60'}
+          - {php: '8.2', laravel: '9', testbench: '7.60'}
+          - {php: '8.1', laravel: '10', testbench: '8.41'}
+          - {php: '8.3', laravel: '10', testbench: '8.41'}
+          - {php: '8.2', laravel: '11', testbench: '9.20'}
+          - {php: '8.4', laravel: '11', testbench: '9.20'}
+          - {php: '8.2', laravel: '12', testbench: '10.14'}
+          - {php: '8.5', laravel: '12', testbench: '10.14'}
+          - {php: '8.3', laravel: '13', testbench: '11.4'}
+          - {php: '8.6', laravel: '13', testbench: '11.4'}
+          - {php: '8.1', laravel: '9', testbench: '7.60', lowest: true}
 
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}${{ matrix.lowest && ' (lowest)' || '' }}
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: curl, mbstring
+          extensions: curl, mbstring, pdo_sqlite
+          tools: composer:2.11.4
           coverage: none
 
       - name: Setup problem matchers
@@ -39,8 +50,39 @@ jobs:
           echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
 
       - name: Install dependencies
+        env:
+          LARAVEL: ${{ matrix.laravel }}
+          TESTBENCH: ${{ matrix.testbench }}
+          LOWEST: ${{ matrix.lowest && '1' || '0' }}
         run: |
-          composer update --${{ matrix.stability }} --prefer-dist --no-interaction
+          composer require --no-update "laravel/framework:^${LARAVEL}.0"
+          composer require --dev --no-update "orchestra/testbench:^${TESTBENCH}"
+
+          flags=(--prefer-dist --no-interaction --no-progress)
+          if [[ "$LOWEST" == 1 ]]; then
+            flags+=(--prefer-lowest)
+          fi
+
+          # Composer blocks advisory-affected dependencies required by Laravel 9–11.
+          # Keep reporting advisories in these isolated compatibility jobs.
+          if [[ "$LARAVEL" == 9 || "$LARAVEL" == 10 || "$LARAVEL" == 11 ]]; then
+            composer config policy.advisories.block false
+          fi
+
+          composer update "${flags[@]}"
+
+      - name: Execute PHPUnit 9 tests
+        if: matrix.laravel == '9'
+        run: composer test -- --configuration phpunit-9.xml.dist
 
       - name: Execute tests
+        if: matrix.laravel != '9'
         run: composer test
+
+      - name: Check code style
+        if: matrix.php == '8.6'
+        run: vendor/bin/php-cs-fixer fix --config=.php_cs.dist.php --dry-run --diff --using-cache=no --allow-unsupported-php-version=yes
+
+      - name: Run static analysis
+        if: matrix.php == '8.6'
+        run: composer analyse -- --no-progress

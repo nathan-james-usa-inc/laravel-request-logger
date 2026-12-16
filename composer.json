@@ -8,7 +8,7 @@
         "laravel",
         "http request"
     ],
-    "homepage": "https://github.com/always-open/laravel-request-logger",
+    "homepage": "https://github.com/nathan-james-usa-inc/laravel-request-logger",
     "license": "MIT",
     "authors": [
         {
@@ -22,21 +22,25 @@
             "role": "Organization"
         }
     ],
+    "support": {
+        "issues": "https://github.com/nathan-james-usa-inc/laravel-request-logger/issues",
+        "source": "https://github.com/nathan-james-usa-inc/laravel-request-logger"
+    },
     "require": {
-        "php": "^8.0.0|^8.1.0",
-        "always-open/laravel-process-stamps": "^6.0",
+        "php": "^8.1",
+        "always-open/laravel-process-stamps": "^6.0|^7.0|^8.0|^9.0",
         "guzzlehttp/guzzle": "^7.4",
-        "laravel/framework": "^9.0"
+        "laravel/framework": "^9.0|^10.0|^11.0|^12.0|^13.0"
     },
     "require-dev": {
-        "doctrine/dbal": "^3.0",
-        "friendsofphp/php-cs-fixer": "^3.1",
-        "laravel/tinker": "^2.7",
-        "nunomaduro/larastan": "^1.0",
-        "orchestra/testbench": "^7.0",
-        "phpstan/phpstan-deprecation-rules": "^1.0",
-        "phpstan/phpstan-phpunit": "^1.0",
-        "phpunit/phpunit": "^9.5"
+        "friendsofphp/php-cs-fixer": "^3.95.33",
+        "larastan/larastan": "^2.11.2 || ^3.16",
+        "laravel/tinker": "^2.8.2 || ^3.0",
+        "orchestra/testbench": "^7.60 || ^8.41 || ^9.20 || ^10.14 || ^11.4",
+        "phpstan/extension-installer": "^1.4.3",
+        "phpstan/phpstan-deprecation-rules": "^1.2.1 || ^2.0.7",
+        "phpstan/phpstan-phpunit": "^1.4.2 || ^2.1.11",
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.5 || ^13.5"
     },
     "autoload": {
         "psr-4": {
@@ -49,7 +53,7 @@
         }
     },
     "scripts": {
-        "analyse": "vendor/bin/phpstan analyse src/ --level=5",
+        "analyse": "vendor/bin/phpstan analyse src/ --level=5 --memory-limit=512M",
         "test": "vendor/bin/phpunit",
         "test-coverage": "vendor/bin/phpunit coverage"
     },
@@ -69,6 +73,6 @@
             }
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }
