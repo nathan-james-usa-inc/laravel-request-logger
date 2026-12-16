@@ -1,21 +1,23 @@
 # Laravel Request Logger
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/always-open/laravel-request-logger.svg?style=flat-square)](https://packagist.org/packages/always-open/laravel-request-logger)
-[![Build Status](https://img.shields.io/github/workflow/status/always-open/laravel-request-logger/run-tests/main)](https://github.com/always-open/laravel-request-logger/actions?query=workflow%3Arun-tests)
-[![GitHub Workflow Status (branch)](https://img.shields.io/github/workflow/status/always-open/laravel-request-logger/PHPStan/main?label=PHPStan)](https://github.com/always-open/laravel-request-logger/actions?query=workflow%3APHPStan)
-[![Packagist Downloads](https://img.shields.io/packagist/dt/always-open/laravel-request-logger)](https://packagist.org/packages/always-open/laravel-request-logger)
-
-[![Maintainability](https://api.codeclimate.com/v1/badges/50523859ead2baf5d6af/maintainability)](https://codeclimate.com/github/always-open/laravel-request-logger/maintainability)
+[![4.x tags](https://img.shields.io/github/v/tag/nathan-james-usa-inc/laravel-request-logger?filter=v4.*)](https://github.com/nathan-james-usa-inc/laravel-request-logger/tags)
+[![Build Status](https://github.com/nathan-james-usa-inc/laravel-request-logger/actions/workflows/run-tests.yml/badge.svg?branch=4.x)](https://github.com/nathan-james-usa-inc/laravel-request-logger/actions/workflows/run-tests.yml)
 
 When making HTTP requests to external APIs it is valuable to track each request and its response. This insight can help 
 you find issues, track usage, and reuse responses for testing/development.
 
 ## Installation
 
-You can install the package via composer:
+Add this fork as a Composer VCS repository in your application to install its releases.
 
 ```bash
-composer require always-open/laravel-request-logger
+composer config repositories.laravel-request-logger vcs https://github.com/nathan-james-usa-inc/laravel-request-logger.git
+```
+
+The Laravel 9–13 compatibility release starts at `4.0.1`.
+
+```bash
+composer require "always-open/laravel-request-logger:^4.0.1"
 ```
 
 ## Configuration
@@ -81,6 +83,8 @@ You can also manually set each property and then save the log instance.
 ``` bash
 composer test
 ```
+
+On PHPUnit 9, use `composer test -- --configuration phpunit-9.xml.dist`.
 
 ### Using Docker
 All assets are set up under the docker-compose.yml file. The first time you run the docker image you must build it with
